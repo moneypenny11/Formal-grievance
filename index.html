@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eye Safe Face</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0f0f0f;
+  font-family:sans-serif;
+}
+
+.container{
+  position:relative;
+  width:320px;
+  height:320px;
+}
+
+/* Hair */
+.hair{
+  position:absolute;
+  width:220px;
+  height:110px;
+  background:#1b1b1b;
+  border-radius:120px 120px 90px 90px;
+  top:10px;
+  left:50px;
+}
+
+/* Face */
+.face{
+  position:absolute;
+  width:220px;
+  height:260px;
+  background:#f1c7a0;
+  border-radius:50%;
+  top:40px;
+  left:50px;
+  box-shadow:0 12px 30px rgba(0,0,0,.35);
+}
+
+/* Eyes */
+.eyes{
+  position:absolute;
+  top:80px;
+  left:35px;
+  width:150px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.eye{
+  width:52px;
+  height:36px;
+  background:white;
+  border-radius:50%;
+  position:relative;
+  overflow:hidden;
+}
+
+.iris{
+  width:18px;
+  height:18px;
+  background:#4f6cff;
+  border-radius:50%;
+  position:absolute;
+  top:9px;
+  left:17px;
+  transition:transform .35s ease;
+}
+
+/* Mouth */
+.mouth{
+  position:absolute;
+  width:70px;
+  height:30px;
+  border-bottom:4px solid #a33;
+  border-radius:0 0 50px 50px;
+  bottom:50px;
+  left:75px;
+}
+
+/* Ring */
+.ring{
+  position:absolute;
+  width:320px;
+  height:320px;
+  top:0;
+  left:0;
+}
+
+/* Points */
+.point{
+  width:16px;
+  height:16px;
+  background:#00eaff;
+  border-radius:50%;
+  position:absolute;
+  cursor:pointer;
+  transition:all .3s ease;
+}
+
+/* Active (radiating) point */
+.point.active{
+  box-shadow:
+    0 0 8px #00eaff,
+    0 0 18px #00eaff,
+    0 0 32px #00eaff;
+  transform:scale(1.3);
+}
+
+/* 6 equal positions */
+.p1{ top:0; left:152px;}
+.p2{ top:60px; right:40px;}
+.p3{ top:200px; right:40px;}
+.p4{ bottom:0; left:152px;}
+.p5{ top:200px; left:40px;}
+.p6{ top:60px; left:40px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="hair"></div>
+
+  <div class="face">
+    <div class="eyes">
+      <div class="eye"><div class="iris"></div></div>
+      <div class="eye"><div class="iris"></div></div>
+    </div>
+    <div class="mouth"></div>
+  </div>
+
+  <div class="ring">
+    <div class="point p1" data-dir="top"></div>
+    <div class="point p2" data-dir="ru"></div>
+    <div class="point p3" data-dir="right"></div>
+    <div class="point p4" data-dir="bottom"></div>
+    <div class="point p5" data-dir="left"></div>
+    <div class="point p6" data-dir="lu"></div>
+  </div>
+
+</div>
+
+<script>
+const irises = document.querySelectorAll('.iris');
+const points = document.querySelectorAll('.point');
+
+/* 🔐 SECRET ORDER */
+const secret = ['right','ru','left'];
+let step = 0;
+
+/* eye movement */
+const moves = {
+  top:[0,-7],
+  bottom:[0,7],
+  left:[-7,0],
+  right:[7,0],
+  ru:[5,-5],
+  lu:[-5,-5]
+};
+
+/* start with first glowing */
+highlightNext();
+
+points.forEach(p=>{
+  p.addEventListener('click',()=>{
+    const dir = p.dataset.dir;
+
+    moveEyes(dir);
+
+    if(dir === secret[step]){
+      p.classList.remove('active');
+      step++;
+
+      if(step === secret.length){
+        window.location.href = "https://www.jamesedition.com/real_estate/christiansted-virgin-islands-u-s/villa-miramar-st-croix-luxury-location-and-125k-rental-potential-16734245";
+      } else {
+        highlightNext();
+      }
+    } else {
+      resetSequence();
+    }
+  });
+});
+
+function highlightNext(){
+  points.forEach(pt=>{
+    pt.classList.remove('active');
+    if(pt.dataset.dir === secret[step]){
+      pt.classList.add('active');
+    }
+  });
+}
+
+function resetSequence(){
+  step = 0;
+  highlightNext();
+}
+
+function moveEyes(dir){
+  const [x,y] = moves[dir];
+  irises.forEach(i=>{
+    i.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  setTimeout(()=>{
+    irises.forEach(i=>{
+      i.style.transform = `translate(0,0)`;
+    });
+  },1000);
+}
+</script>
+
+</body>
+</html>
